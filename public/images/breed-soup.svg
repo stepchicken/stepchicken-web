@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#F3ECE0"/>
+  <!-- Clay Pot -->
+  <ellipse cx="400" cy="295" rx="215" ry="115" fill="#3B2A20"/>
+  <ellipse cx="400" cy="275" rx="195" ry="95" fill="#543D2E"/>
+  <!-- Rich Golden Broth -->
+  <ellipse cx="400" cy="275" rx="176" ry="82" fill="#E3A83B"/>
+  <ellipse cx="385" cy="270" rx="140" ry="60" fill="#F2C15A" opacity="0.6"/>
+  <!-- Chicken & Goji Berries -->
+  <ellipse cx="365" cy="270" rx="45" ry="24" fill="#F7E3B5"/>
+  <ellipse cx="440" cy="282" rx="38" ry="20" fill="#F7E3B5"/>
+  <circle cx="330" cy="255" r="6" fill="#C93B2B"/>
+  <circle cx="470" cy="262" r="6" fill="#C93B2B"/>
+  <circle cx="405" cy="298" r="5" fill="#C93B2B"/>
+  <circle cx="395" cy="252" r="5" fill="#3B6E4C"/>
+  <!-- Steam -->
+  <path d="M350 185 Q335 155 355 125" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+  <path d="M405 175 Q420 145 400 115" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+  <path d="M455 188 Q440 158 460 128" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+</svg>

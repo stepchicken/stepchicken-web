@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Gift, Package, Mail, Check, Sparkles } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import { Lang } from "@/lib/i18n";
+import { useLang } from "@/lib/useLang";
 
 const GIFT_TIERS = [
   {
@@ -37,7 +38,7 @@ const GIFT_TIERS = [
 ];
 
 export default function GiftCardPage() {
-  const [lang, setLang] = useState<Lang>("zh");
+  const [lang, setLang] = useLang();
   const [selectedTier, setSelectedTier] = useState(GIFT_TIERS[1]);
   const [deliveryType, setDeliveryType] = useState<"PHYSICAL_BOX" | "DIGITAL_EMAIL">("PHYSICAL_BOX");
   const [purchaserName, setPurchaserName] = useState("");
@@ -92,8 +93,8 @@ export default function GiftCardPage() {
           </h1>
           <p className="mx-auto mt-3 max-w-2xl text-sm text-forest/75 sm:text-base">
             {lang === "zh"
-              ? "避开年底冷链爆仓。现在下单锁定礼品卡，收礼人圣诞节扫码激活后，2027 年 1 月起按月享受加州 48h 冷链直送、自提送 12 颗土鸡蛋或合作餐厅现做堂食。"
-              : "Avoid holiday shipping delays. Gift a luxury box with a sample smart leg-band today; your recipient activates online for monthly CA deliveries starting Jan 2027."}
+              ? "避开年底冷链爆仓。现在下单锁定礼品卡，收礼人圣诞节扫码激活后，2027 年春季起按月享受（确切月份邮件通知）加州 48h 冷链直送、自提送 12 颗土鸡蛋或合作餐厅现做堂食。"
+              : "Avoid holiday shipping delays. Gift a luxury box with a sample smart leg-band today; your recipient activates online for monthly CA deliveries starting spring 2027."}
           </p>
         </div>
 
@@ -102,7 +103,7 @@ export default function GiftCardPage() {
           <div className="grid grid-cols-1 items-center md:grid-cols-12">
             <div className="md:col-span-5">
               <img
-                src="/images/holiday-gift-box.svg"
+                src="/images/gift-box.webp"
                 alt="StepChicken Luxury Gold-Foiled Holiday Gift Box with Sample Leg-Band"
                 className="h-60 w-full object-cover md:h-full"
               />
@@ -118,7 +119,7 @@ export default function GiftCardPage() {
               </h2>
               <p className="mt-2.5 text-sm leading-relaxed text-forest/75">
                 {lang === "zh"
-                  ? "每一份实体圣诞礼盒内，均附带一枚干净的纪念版可调节硅胶计步脚环标本与烫金专属兑换卡。收礼人在圣诞树下拆开礼盒时即可亲手触摸“十万步溯源硬件”，扫码输入加州地址即可开启全年鲜鸡配送。"
+                  ? "每一份实体圣诞礼盒内，均附带一枚干净的纪念版可调节硅胶计步脚环标本与烫金专属兑换卡。收礼人在圣诞树下拆开礼盒时即可亲手触摸“一百万步溯源硬件”，扫码输入加州地址即可开启全年鲜鸡配送。"
                   : "Every physical holiday box includes a clean commemorative silicone pedometer leg-band specimen and a gold-embossed redemption card so your recipient can feel the technology right under the Christmas tree."}
               </p>
             </div>
@@ -221,6 +222,9 @@ export default function GiftCardPage() {
             </div>
           </div>
 
+          <h2 className="font-serif text-xl font-bold text-forest">
+            {lang === "zh" ? "2. 填写送礼与收礼信息" : "2. Your Details & Recipient"}
+          </h2>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <label className="block text-xs font-semibold text-forest">
@@ -298,7 +302,7 @@ export default function GiftCardPage() {
               onChange={(e) => setGiftMessage(e.target.value)}
               placeholder={
                 lang === "zh"
-                  ? "祝爸妈圣诞快乐、身体健康！每月都有一只跑满十万步的走地鸡送到家，记得炖汤喝！"
+                  ? "祝爸妈圣诞快乐、身体健康！每月都有一只跑满一百万步的走地鸡送到家，记得炖汤喝！"
                   : "Wishing you a joyful, healthy 2027 filled with farm-fresh meals!"
               }
               className="mt-1 w-full rounded-xl border border-forest/20 px-3.5 py-2.5 text-sm"

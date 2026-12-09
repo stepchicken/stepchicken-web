@@ -37,7 +37,7 @@ export async function POST(req: NextRequest) {
 
       const newTotal = (chick.total_steps || 0) + Number(item.step_delta || 0);
       const nextStatus =
-        newTotal >= 100000 && chick.status === "active" ? "ready_for_harvest" : chick.status;
+        newTotal >= 1000000 && chick.status === "active" ? "ready_for_harvest" : chick.status;
 
       await supabase.from("iot_step_logs").insert({
         chick_id: chick.id,

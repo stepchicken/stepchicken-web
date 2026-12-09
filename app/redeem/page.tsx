@@ -5,9 +5,10 @@ import { Gift, CheckCircle2, AlertCircle } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import { isCaliforniaZip } from "@/lib/ca-zip";
 import { Lang } from "@/lib/i18n";
+import { useLang } from "@/lib/useLang";
 
 export default function RedeemPage() {
-  const [lang, setLang] = useState<Lang>("zh");
+  const [lang, setLang] = useLang();
   const [code, setCode] = useState("");
   const [recipientName, setRecipientName] = useState("");
   const [recipientEmail, setRecipientEmail] = useState("");
@@ -15,8 +16,8 @@ export default function RedeemPage() {
   const [city, setCity] = useState("");
   const [zip, setZip] = useState("");
   const [fulfillmentMode, setFulfillmentMode] = useState<"COLD_CHAIN" | "PICKUP_EGGS" | "DINE_IN_COOKING">("COLD_CHAIN");
-  const [chickName, setChickName] = useState("Lucky");
-  const [startMonth, setStartMonth] = useState("2027-01");
+  const [chickName, setChickName] = useState("");
+  const [startMonth, setStartMonth] = useState("2027-04");
   const [statusMsg, setStatusMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -58,7 +59,7 @@ export default function RedeemPage() {
         ok: true,
         text:
           lang === "zh"
-            ? `激活成功！您的首只十万步走地鸡 "${chickName}" 已进入牧场排期，将于 ${startMonth} 开始履约。`
+            ? `激活成功！您的首只一百万步走地鸡 "${chickName}" 已进入牧场排期，将于 ${startMonth} 开始履约。`
             : `Gift card redeemed! Your first bird "${chickName}" is now scheduled starting ${startMonth}.`,
       });
     } catch (err: unknown) {
@@ -84,7 +85,7 @@ export default function RedeemPage() {
             </span>
           </div>
           <h1 className="mt-2 font-serif text-3xl font-bold text-forest">
-            {lang === "zh" ? "兑换您的十万步走地鸡" : "Redeem Your 100,000-Step Flock"}
+            {lang === "zh" ? "兑换您的一百万步走地鸡" : "Redeem Your 1,000,000-Step Flock"}
           </h1>
           <p className="mt-2 text-sm text-forest/75">
             {lang === "zh"
@@ -119,7 +120,7 @@ export default function RedeemPage() {
                 type="text"
                 value={code}
                 onChange={(e) => setCode(e.target.value)}
-                placeholder="GIFT-2026-8899"
+                placeholder="GIFT-XXXX-XXXX"
                 className="mt-1 w-full rounded-xl border border-forest/25 bg-cream/40 px-4 py-3 font-mono text-base uppercase tracking-wider focus:border-forest focus:outline-none"
               />
             </div>
@@ -229,9 +230,9 @@ export default function RedeemPage() {
                   onChange={(e) => setStartMonth(e.target.value)}
                   className="mt-1 w-full rounded-xl border border-forest/20 bg-white px-3 py-2 text-sm"
                 >
-                  <option value="2027-01">2027-01 (Jan)</option>
-                  <option value="2027-02">2027-02 (Feb)</option>
-                  <option value="2027-03">2027-03 (Mar)</option>
+                  <option value="2027-04">2027-04 (Apr)</option>
+                  <option value="2027-05">2027-05 (May)</option>
+                  <option value="2027-06">2027-06 (Jun)</option>
                 </select>
               </div>
               <div>
@@ -240,6 +241,7 @@ export default function RedeemPage() {
                 </label>
                 <input
                   type="text"
+                  placeholder={lang === "zh" ? "例如：Lucky" : "e.g. Lucky"}
                   value={chickName}
                   onChange={(e) => setChickName(e.target.value)}
                   className="mt-1 w-full rounded-xl border border-forest/20 px-3 py-2 text-sm"

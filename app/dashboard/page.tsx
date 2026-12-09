@@ -13,16 +13,17 @@ import {
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import { Lang } from "@/lib/i18n";
+import { useLang } from "@/lib/useLang";
 
 export default function MemberDashboardPage() {
-  const [lang, setLang] = useState<Lang>("zh");
+  const [lang, setLang] = useLang();
   const [copied, setCopied] = useState(false);
   const [nextMode, setNextMode] = useState<"cold_chain_48h" | "farm_pickup" | "restaurant_dine_in">("restaurant_dine_in");
   const [restaurant, setRestaurant] = useState("羊村全羊馆 (Lamb Villa - SoCal)");
   const [dishStyle, setDishStyle] = useState("金牌白切鸡 (White-Cut Heritage Chicken)");
   const [savedBanner, setSavedBanner] = useState(false);
 
-  const referralLink = "https://stepchicken.com/?ref=SC-VIP-8821";
+  const referralLink = "https://stepchicken.com/?ref=SC-DEMO-0000";
 
   const copyReferral = () => {
     navigator.clipboard.writeText(referralLink);
@@ -35,6 +36,11 @@ export default function MemberDashboardPage() {
       <Navbar lang={lang} setLang={setLang} />
 
       <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8 space-y-8">
+        <div className="rounded-2xl border border-gold/50 bg-gold/10 px-5 py-3.5 text-sm font-medium text-forest">
+          {lang === "zh"
+            ? "预览模式：以下为示例数据，展示会员看板的样子。试点上线后，会员登录即可看到自己鸡的真实步数。"
+            : "Preview mode: this is sample data showing how the member dashboard works. When the pilot launches, members sign in to see their own birds' real step counts."}
+        </div>
         {/* Header */}
         <div className="flex flex-col justify-between gap-4 rounded-2xl border border-forest/15 bg-white p-6 sm:flex-row sm:items-center">
           <div>
@@ -59,7 +65,7 @@ export default function MemberDashboardPage() {
           <div className="rounded-2xl border-2 border-emerald-700/30 bg-white p-6 shadow-sm">
             <div className="flex items-center justify-between">
               <span className="rounded-full bg-emerald-100 px-3 py-0.5 text-xs font-bold text-emerald-800">
-                {lang === "zh" ? "已走满十万步 • 本月即将出栏" : "100,000 Steps Reached • Ready"}
+                {lang === "zh" ? "已走满一百万步 • 本月即将出栏" : "1,000,000 Steps Reached • Ready"}
               </span>
               <span className="font-mono text-xs text-forest/60">Tag #SC-CA-0418</span>
             </div>
@@ -67,8 +73,8 @@ export default function MemberDashboardPage() {
               “小飞侠 (Dash)” — Freedom Ranger ({lang === "zh" ? "A类吃肉型" : "Meat Bird"})
             </h3>
             <div className="mt-4 flex items-baseline justify-between">
-              <span className="font-serif text-3xl font-bold text-emerald-800">102,480</span>
-              <span className="text-xs text-forest/60">/ 100,000 steps (46.6 miles)</span>
+              <span className="font-serif text-3xl font-bold text-emerald-800">1,024,800</span>
+              <span className="text-xs text-forest/60">/ 1,000,000 steps (goal reached)</span>
             </div>
             <div className="mt-2 h-2.5 w-full rounded-full bg-cream">
               <div className="h-full w-full rounded-full bg-emerald-700" />
@@ -76,7 +82,7 @@ export default function MemberDashboardPage() {
             <div className="mt-4 flex items-center justify-between border-t border-forest/10 pt-3 text-xs">
               <span className="inline-flex items-center gap-1 font-semibold text-emerald-800">
                 <Award className="h-4 w-4" />
-                {lang === "zh" ? "《十万步运动履历证书》已生成" : "100k-Step Certificate Ready"}
+                {lang === "zh" ? "《一百万步运动履历证书》已生成" : "1,000,000-Step Certificate Ready"}
               </span>
               <span className="font-medium text-forest underline cursor-pointer">
                 {lang === "zh" ? "查看电子证书" : "View Certificate"}
@@ -96,8 +102,8 @@ export default function MemberDashboardPage() {
               “金汤圆 (Goldie)” — Barred Rock ({lang === "zh" ? "B类炖汤型" : "Soup Bird"})
             </h3>
             <div className="mt-4 flex items-baseline justify-between">
-              <span className="font-serif text-3xl font-bold text-forest">68,910</span>
-              <span className="text-xs text-forest/60">/ 100,000 steps (68.9%)</span>
+              <span className="font-serif text-3xl font-bold text-forest">689,100</span>
+              <span className="text-xs text-forest/60">/ 1,000,000 steps (68.9%)</span>
             </div>
             <div className="mt-2 h-2.5 w-full rounded-full bg-cream">
               <div className="h-full w-[69%] rounded-full bg-gold" />
@@ -105,7 +111,7 @@ export default function MemberDashboardPage() {
             <div className="mt-4 flex items-center justify-between border-t border-forest/10 pt-3 text-xs text-forest/70">
               <span className="inline-flex items-center gap-1">
                 <Activity className="h-4 w-4 text-forest" />
-                {lang === "zh" ? "日均步数：2,240 步 | 饲料：有机粮+新鲜生菜羽衣甘蓝" : "Avg: 2,240 steps/day | Organic Feed + Fresh Greens"}
+                {lang === "zh" ? "日均步数：9,850 步 | 饲料：有机粮+新鲜生菜羽衣甘蓝" : "Avg: 9,850 steps/day | Organic Feed + Fresh Greens"}
               </span>
             </div>
           </div>
@@ -135,7 +141,7 @@ export default function MemberDashboardPage() {
                 {lang === "zh" ? "48小时加州冷链到家" : "48-Hr CA Cold-Chain"}
               </div>
               <div className="mt-1 text-xs text-forest/65">
-                {lang === "zh" ? "周二屠宰，周三发出，周五前冷链送达" : "Ships Wed, arrives chilled within 48 hrs"}
+                {lang === "zh" ? "周二屠宰，周三发出，周四送达（48 小时内）" : "Ships Wed, arrives chilled within 48 hrs"}
               </div>
             </button>
 
@@ -233,7 +239,7 @@ export default function MemberDashboardPage() {
               </div>
               <h3 className="mt-1 font-serif text-lg font-bold text-forest">
                 {lang === "zh"
-                  ? "邀请好友认领，双方各得 $40（或额外获赠 1 只十万步走地鸡）"
+                  ? "邀请好友认领，双方各得 $40（或额外获赠 1 只一百万步走地鸡）"
                   : "Share Your Referral Link: Give $40, Get $40 (or 1 Bonus Bird)"}
               </h3>
               <p className="mt-1 text-xs text-forest/70">

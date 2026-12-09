@@ -7,22 +7,22 @@ import { copy, Lang } from "@/lib/i18n";
 export default function LiveStepCounter({ lang }: { lang: Lang }) {
   const t = copy[lang];
   const [category, setCategory] = useState<"meat" | "soup">("meat");
-  const [meatSteps, setMeatSteps] = useState(84320);
-  const [soupSteps, setSoupSteps] = useState(96480);
+  const [meatSteps, setMeatSteps] = useState(843200);
+  const [soupSteps, setSoupSteps] = useState(964800);
 
   // Subtle live simulation tick to reflect real-time IoT gateway telemetry
   useEffect(() => {
     const timer = setInterval(() => {
-      setMeatSteps((prev) => (prev < 100000 ? prev + Math.floor(Math.random() * 4) + 1 : 100000));
-      setSoupSteps((prev) => (prev < 100000 ? prev + Math.floor(Math.random() * 3) + 1 : 100000));
+      setMeatSteps((prev) => (prev < 1000000 ? prev + Math.floor(Math.random() * 40) + 10 : 1000000));
+      setSoupSteps((prev) => (prev < 1000000 ? prev + Math.floor(Math.random() * 30) + 10 : 1000000));
     }, 3500);
     return () => clearInterval(timer);
   }, []);
 
   const currentSteps = category === "meat" ? meatSteps : soupSteps;
   const bandId = category === "meat" ? "SC-CA-0418 (Freedom Ranger)" : "SC-CA-0192 (Barred Rock)";
-  const dailyAvg = category === "meat" ? "2,410" : "2,180";
-  const pct = Math.min(100, Math.round((currentSteps / 100000) * 100));
+  const dailyAvg = category === "meat" ? "9,860" : "9,420";
+  const pct = Math.min(100, Math.round((currentSteps / 1000000) * 100));
 
   return (
     <div className="rounded-2xl border border-forest/15 bg-white p-6 shadow-sm">
@@ -35,7 +35,7 @@ export default function LiveStepCounter({ lang }: { lang: Lang }) {
           {t.hero.counterTitle}
         </div>
         <span className="inline-flex items-center gap-1 rounded-full bg-forest/5 px-2.5 py-0.5 text-xs font-medium text-forest">
-          <BatteryCharging className="h-3.5 w-3.5 text-emerald-700" /> 96%
+          <BatteryCharging className="h-3.5 w-3.5 text-emerald-700" /> {lang === "zh" ? "电量" : "Battery"} 96%
         </span>
       </div>
 
@@ -70,7 +70,7 @@ export default function LiveStepCounter({ lang }: { lang: Lang }) {
         <div>
           <div className="text-3xl font-bold tracking-tight text-forest sm:text-4xl font-serif">
             {currentSteps.toLocaleString()}
-            <span className="text-base font-normal text-forest/50"> / 100,000</span>
+            <span className="text-base font-normal text-forest/50"> / 1,000,000</span>
           </div>
           <p className="mt-1 text-xs text-forest/65">
             Tag: <span className="font-mono font-medium text-forest">{bandId}</span>

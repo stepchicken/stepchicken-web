@@ -1,12 +1,12 @@
-# StepChicken (stepchicken.com) — 100,000-Step Verified Pasture Chicken Platform
+# StepChicken (stepchicken.com) — 1,000,000-Step Verified Pasture Chicken Platform
 
-Full-stack Next.js 14 (App Router) + Tailwind CSS + Supabase + Stripe web application for **StepChicken**, California's IoT step-verified heritage chicken subscription and Christmas Gift Card platform.
+Full-stack Next.js 14 (App Router) + Tailwind CSS + Supabase + Stripe web application for **StepChicken**, step-verified heritage chicken subscription and Christmas Gift Card platform.
 
 ## Core Features Included
 - **Bilingual Landing Page (English / 简体中文 Toggle)**:
   - Live BLE 5.0 / LoRa Pedometer Counter widget (`Roasting Meat Birds` vs `Slow-Simmering Soup Birds`).
   - Fixed 12-bird annual allocation (`6 Roasting Meat Birds - Freedom Ranger` + `6 Slow-Simmering Soup Birds - Barred Rock / Rhode Island Red`).
-  - Phase 1 Founding Cohort tiers (`Super Early Bird $539`, `Early Bird $569`, `Standard $599`) for the first 500 adopters.
+  - Phase 1 Founding Cohort tiers (`Super Early Bird $539`, `Early Bird $569`, `Standard $599`) for the first 30 pilot adopters.
   - California ZIP code validation (`90001–96162`).
 - **Three Flexible Monthly Fulfillment Modes**:
   1. **48-Hour California Cold-Chain Delivery**
@@ -15,7 +15,7 @@ Full-stack Next.js 14 (App Router) + Tailwind CSS + Supabase + Stripe web applic
 - **Holiday Gift Card Store (`/gift`) & Self-Service Activation (`/redeem`)**:
   - Three gift card tiers (`$169 Holiday Taster`, `$319 Half-Year`, `$549 Annual VIP`) with Physical Gift Box or Instant Digital Email delivery.
 - **Member Portal (`/dashboard`)**:
-  - Real-time flock step progress, digital 100,000-step certificate link, monthly fulfillment switcher, and `Give $40, Get $40` referral link.
+  - Real-time flock step progress, digital 1,000,000-step certificate link, monthly fulfillment switcher, and `Give $40, Get $40` referral link.
 - **IoT Gateway Ingestion API (`/api/iot/ingest`) & Complete PostgreSQL Schema (`supabase/schema.sql`)**.
 
 ## Quick Deployment Guide (Vercel + Supabase + Stripe)

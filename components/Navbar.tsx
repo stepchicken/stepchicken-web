@@ -16,9 +16,7 @@ export default function Navbar({ lang, setLang }: NavbarProps) {
     <header className="sticky top-0 z-50 border-b border-forest/10 bg-cream/95 backdrop-blur">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-forest text-cream font-serif font-bold text-lg">
-            S
-          </div>
+          <img src="/images/logo-mark.png" alt="StepChicken logo" className="h-10 w-10 object-contain" />
           <div>
             <span className="font-serif text-xl font-bold tracking-tight text-forest">
               {t.brand}

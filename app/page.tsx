@@ -16,9 +16,10 @@ import Navbar from "@/components/Navbar";
 import LiveStepCounter from "@/components/LiveStepCounter";
 import CheckoutModal from "@/components/CheckoutModal";
 import { copy, Lang } from "@/lib/i18n";
+import { useLang } from "@/lib/useLang";
 
 export default function HomePage() {
-  const [lang, setLang] = useState<Lang>("en");
+  const [lang, setLang] = useLang();
   const [selectedTier, setSelectedTier] = useState<{
     id: string;
     name: string;
@@ -80,7 +81,7 @@ export default function HomePage() {
 
             <div className="mt-8 grid grid-cols-3 gap-4 border-t border-forest/10 pt-6 text-xs">
               <div>
-                <div className="font-serif text-xl font-bold text-forest">100,000+</div>
+                <div className="font-serif text-xl font-bold text-forest">1,000,000+</div>
                 <div className="text-forest/65">
                   {lang === "zh" ? "出栏最低计步硬指标" : "Minimum Steps Before Harvest"}
                 </div>
@@ -103,8 +104,8 @@ export default function HomePage() {
           <div className="lg:col-span-5 space-y-5">
             <div className="relative overflow-hidden rounded-3xl border border-forest/15 bg-white shadow-lg">
               <img
-                src="/images/hero-pasture.svg"
-                alt="StepChicken pasture-raised chickens with smart pedometer leg-bands"
+                src="/images/hero-pasture.webp"
+                alt="Two pasture-raised hens wearing StepChicken pedometer leg-bands"
                 className="h-64 w-full object-cover sm:h-72"
               />
               <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between rounded-2xl bg-forest/90 px-4 py-2.5 text-xs text-cream backdrop-blur">
@@ -113,7 +114,7 @@ export default function HomePage() {
                     ? "南加州阳光散养牧场 • 每只佩戴可调节计步脚环"
                     : "SoCal Open Pasture • Smart Pedometer Leg-Band"}
                 </span>
-                <span className="font-bold text-gold-light">100K GOAL</span>
+                <span className="font-bold text-gold-light">1M GOAL</span>
               </div>
             </div>
             <LiveStepCounter lang={lang} />
@@ -122,13 +123,21 @@ export default function HomePage() {
       </section>
 
       {/* How It Works */}
-      <section id="how-it-works" className="border-y border-forest/10 bg-white py-16">
+      <section id="how-it-works" className="scroll-mt-24 border-y border-forest/10 bg-white py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="font-serif text-3xl font-bold text-forest sm:text-4xl">
               {t.howItWorks.title}
             </h2>
             <p className="mt-3 text-sm text-forest/75 sm:text-base">{t.howItWorks.subtitle}</p>
+          </div>
+
+          <div className="mx-auto mt-10 max-w-4xl overflow-hidden rounded-2xl border border-forest/10 bg-cream px-4 py-3">
+            <img
+              src="/images/journey-steps.png"
+              alt={lang === "zh" ? "从鸡苗、散养计步、牧场出栏到冷链直达的旅程" : "The journey from chick, to step-tracked pasture life, to harvest, to cold-chain delivery"}
+              className="w-full object-contain"
+            />
           </div>
 
           <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -148,8 +157,45 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Every Step Recorded */}
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2">
+          <div className="overflow-hidden rounded-3xl border border-forest/15 bg-white shadow-sm">
+            <img
+              src="/images/legband-closeup.webp"
+              alt={lang === "zh" ? "散养鸡脚踝上的计步脚环特写" : "Close-up of a pedometer leg-band on a pasture-raised hen"}
+              className="h-72 w-full object-cover sm:h-80"
+            />
+          </div>
+          <div>
+            <h2 className="font-serif text-3xl font-bold text-forest sm:text-4xl">
+              {lang === "zh" ? "每一步，都被记录" : "Every Step, Recorded"}
+            </h2>
+            <p className="mt-4 text-sm leading-relaxed text-forest/80 sm:text-base">
+              {lang === "zh"
+                ? "每只鸡 3 周龄起佩戴轻量防水计步脚环，在草地上自由觅食、奔跑。我们的试点目标是日均约 10,000 步、累计走满 1,000,000 步才出栏——京东跑步鸡的经典标准正是约 160 天、100 万步。步数进度你在会员看板里实时看得到，出栏时随箱附带可扫码回放的步数证书。"
+                : "From three weeks old, every bird wears a lightweight waterproof pedometer band and roams the pasture freely. Our pilot target is about 10,000 steps a day until the bird reaches 1,000,000 steps — the same standard behind JD's Running Chicken model (about 160 days, one million steps). You watch the count climb in your dashboard, and every harvested bird ships with a scannable step certificate."}
+            </p>
+            <div className="mt-6 grid grid-cols-3 gap-4 text-center">
+              <div className="rounded-2xl border border-forest/10 bg-white p-4">
+                <div className="font-serif text-xl font-bold text-forest">1,000,000</div>
+                <div className="mt-1 text-xs text-forest/65">{lang === "zh" ? "出栏步数门槛" : "Steps Before Harvest"}</div>
+              </div>
+              <div className="rounded-2xl border border-forest/10 bg-white p-4">
+                <div className="font-serif text-xl font-bold text-forest">~10,000</div>
+                <div className="mt-1 text-xs text-forest/65">{lang === "zh" ? "日均步数目标" : "Daily Step Target"}</div>
+              </div>
+              <div className="rounded-2xl border border-forest/10 bg-white p-4">
+                <div className="font-serif text-xl font-bold text-forest">≈150–160</div>
+                <div className="mt-1 text-xs text-forest/65">{lang === "zh" ? "天散养周期" : "Days on Pasture"}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Dual Breeds: 6 Meat + 6 Soup */}
-      <section id="breeds" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <section id="breeds" className="scroll-mt-24 mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="font-serif text-3xl font-bold text-forest sm:text-4xl">
             {t.breeds.title}
@@ -161,8 +207,8 @@ export default function HomePage() {
           {/* Meat Bird Card */}
           <div className="overflow-hidden rounded-2xl border border-forest/15 bg-white shadow-sm">
             <img
-              src="/images/breed-meat.svg"
-              alt="Freedom Ranger Roasting and White-Cut Heritage Chicken"
+              src="/images/breed-meat.webp"
+              alt="White-cut heritage chicken with ginger-scallion dip"
               className="h-52 w-full object-cover border-b border-forest/10"
             />
             <div className="p-8">
@@ -190,8 +236,8 @@ export default function HomePage() {
           {/* Soup Bird Card */}
           <div className="overflow-hidden rounded-2xl border border-gold/40 bg-white shadow-sm">
             <img
-              src="/images/breed-soup.svg"
-              alt="Slow-Simmered Golden Heritage Chicken Broth Soup"
+              src="/images/breed-soup.webp"
+              alt="Slow-simmered heritage chicken soup in a clay pot"
               className="h-52 w-full object-cover border-b border-forest/10"
             />
             <div className="p-8">
@@ -256,8 +302,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Pricing: Phase 1 500 Founding Members */}
-      <section id="pricing" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      {/* Pricing: Phase 1 Founding Pilot (30 spots) */}
+      <section id="pricing" className="scroll-mt-24 mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="font-serif text-3xl font-bold text-forest sm:text-4xl">
             {t.pricing.title}
@@ -265,7 +311,7 @@ export default function HomePage() {
           <p className="mt-3 text-sm text-forest/75 sm:text-base">{t.pricing.subtitle}</p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-3">
+        <div className="mt-12 grid grid-cols-1 gap-8 pt-4 lg:grid-cols-3">
           {t.pricing.tiers.map((tier) => (
             <div
               key={tier.id}
@@ -327,6 +373,35 @@ export default function HomePage() {
           <ShieldCheck className="h-4 w-4 text-emerald-700 shrink-0" />
           <span>{t.pricing.guarantee}</span>
         </div>
+
+        {/* Pilot Terms & Refunds */}
+        <div id="terms" className="scroll-mt-24 mx-auto mt-12 max-w-3xl rounded-2xl border border-forest/15 bg-white p-6 text-left sm:p-8">
+          <h3 className="font-serif text-xl font-bold text-forest">
+            {lang === "zh" ? "试点条款与退款说明" : "Pilot Terms & Refunds"}
+          </h3>
+          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-forest/80">
+            {(lang === "zh"
+              ? [
+                  "试点会员费预付全年 12 只鸡（6 只吃肉型 + 6 只炖汤型），每月交付 1 只；每只鸡走满 1,000,000 步后才出栏。",
+                  "首批鸡预计 2027 年春季开始交付；确切起始月份在鸡苗入场后邮件通知——鸡的生长进度决定时间，我们不会为了赶日期提前出栏。",
+                  "农场自提免费；加州冷链配送另收费（按次计，结账或交付前告知金额）；合作餐厅堂食仅收加工费。",
+                  "首只鸡出栏前可随时取消并全额退款；交付开始后，未交付的鸡按 $49.92/只比例退款。",
+                  "如果试点无法按计划进行，未交付部分全额退款。鸡只在加州持牌设施加工。",
+                  "有任何问题，联系 tuostepchicken@gmail.com。",
+                ]
+              : [
+                  "Pilot membership prepays 12 chickens (6 meat birds + 6 soup birds), delivered one per month. Every bird is harvested only after walking 1,000,000 steps.",
+                  "First deliveries are expected in spring 2027. We email your start month once chicks are placed — the birds set the schedule, and we never harvest early to hit a date.",
+                  "Farm pickup is free. California cold-chain delivery is charged separately per shipment (amount confirmed before delivery). Partner-restaurant dine-in charges only the cooking fee.",
+                  "Cancel anytime before your first bird is harvested for a full refund. After deliveries begin, undelivered birds are refunded pro-rata at $49.92 per bird.",
+                  "If the pilot cannot proceed as planned, all undelivered birds are refunded in full. Chickens are processed at a California-licensed facility.",
+                  "Questions? Contact tuostepchicken@gmail.com.",
+                ]
+            ).map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       {/* Holiday Gift Card Banner */}
@@ -346,10 +421,15 @@ export default function HomePage() {
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-cream/80 sm:text-base">
                 {lang === "zh"
                   ? "3只体验卡 $169 起，附赠一枚真实退役纪念计步脚环标本与烫金礼盒。收礼人扫码自填加州地址，节后按月享受 48h 冷链直达、自提送 12 颗土鸡蛋或合作餐厅现做堂食！"
-                  : "Starting at $169 for 3 step-verified birds. Includes a gold-foiled gift box with a sample pedometer leg-band. Recipients enter their CA address and enjoy monthly deliveries starting Jan 2027."}
+                  : "Starting at $169 for 3 step-verified birds. Includes a gold-foiled gift box with a sample pedometer leg-band. Recipients enter their CA address and enjoy monthly deliveries starting spring 2027 — we email the start month once the first birds are placed."}
               </p>
             </div>
             <div className="flex flex-col gap-3 lg:col-span-4 lg:items-end">
+              <img
+                src="/images/gift-box.webp"
+                alt={lang === "zh" ? "圣诞礼盒：纪念计步脚环与烫金兑换卡" : "Holiday gift box with sample pedometer leg-band and gold redemption card"}
+                className="mb-2 w-full max-w-sm rounded-2xl object-cover shadow-lg"
+              />
               <Link
                 href="/gift"
                 className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gold px-6 py-3.5 text-sm font-bold text-forest-dark shadow-lg hover:bg-gold-light transition sm:w-auto"
@@ -367,20 +447,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-
-      {/* Footer */}
-      <footer className="border-t border-forest/10 bg-white py-10 text-xs text-forest/65">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6 lg:px-8">
-          <div>
-            © {new Date().getFullYear()} StepChicken (stepchicken.com). All rights reserved. California Pasture-Raised Heritage Poultry.
-          </div>
-          <div className="flex gap-5">
-            <Link href="/gift" className="hover:text-forest">Gift Cards</Link>
-            <Link href="/redeem" className="hover:text-forest">Redeem</Link>
-            <Link href="/dashboard" className="hover:text-forest">Member Portal</Link>
-          </div>
-        </div>
-      </footer>
 
       {selectedTier && (
         <CheckoutModal

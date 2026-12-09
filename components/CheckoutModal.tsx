@@ -163,7 +163,7 @@ export default function CheckoutModal({
                       {lang === "zh" ? "加州 48 小时冷链直送到家" : "48-Hour CA Cold-Chain Delivery"}
                     </div>
                     <div className="text-[11px] text-forest/65">
-                      {lang === "zh" ? "双重蓄冷冰袋保温箱直达" : "Insulated box + double gel packs"}
+                      {lang === "zh" ? "双重蓄冷冰袋保温箱直达 · 配送另收费" : "Insulated box + double gel packs · delivery fee applies"}
                     </div>
                   </div>
                 </div>

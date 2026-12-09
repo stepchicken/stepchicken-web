@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "StepChicken | 100,000-Step Verified Pasture Chicken Subscription",
+  title: "StepChicken | 1,000,000-Step Verified Pasture Chicken Subscription",
   description:
-    "California's first IoT step-verified heritage chicken membership. 12 pasture-raised birds per year (6 Roasting Meat + 6 Slow-Simmering Soup) with 48h cold-chain delivery, pickup + 12 free eggs, or chef dine-in cooking.",
+    "Step-verified heritage chicken membership from our Los Angeles-area farm. 12 pasture-raised birds per year (6 Roasting Meat + 6 Slow-Simmering Soup) with 48h cold-chain delivery, pickup + 12 free eggs, or chef dine-in cooking.",
 };
 
 export default function RootLayout({
@@ -16,6 +17,7 @@ export default function RootLayout({
     <html lang="en">
       <body className="min-h-screen bg-cream text-forest antialiased">
         {children}
+        <Footer />
       </body>
     </html>
   );

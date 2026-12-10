@@ -173,7 +173,7 @@ export default function RedeemPage() {
                 </option>
                 <option value="DINE_IN_COOKING">
                   {lang === "zh"
-                    ? "合作餐厅代加工堂食（羊村全羊馆等大厨现做，仅收 $18-$28 加工费）"
+                    ? "旗下餐厅霸王别鸡生态园代加工堂食（大厨现做，仅收 $18-$28 加工费，用餐环境免费）"
                     : "Restaurant Dine-In Chef Cooking (Pay Only $18-$28 Cooking Fee)"}
                 </option>
               </select>

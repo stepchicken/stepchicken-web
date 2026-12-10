@@ -16,7 +16,7 @@ export const copy = {
       badge: "Phase 1 Founding Cohort • Limited to 30 Pilot Members in California",
       title: "1,000,000 Steps to Your Table. Not One Step Less.",
       subtitle:
-        "A step-verified heritage chicken subscription, raised on our Los Angeles-area farm. 12 pasture-raised birds a year (6 Roasting Meat Birds + 6 Slow-Simmering Soup Birds), delivered via 48-hour cold chain, farm pickup (+12 free pasture eggs), or chef-cooked dine-in at our partner restaurants.",
+        "A step-verified heritage chicken subscription, raised on our Los Angeles-area farm. 12 pasture-raised birds a year (6 Roasting Meat Birds + 6 Slow-Simmering Soup Birds), delivered via 48-hour cold chain, farm pickup (+12 free pasture eggs), or chef-cooked dine-in at our own restaurant, Bawang Bieji Eco Farm.",
       ctaPrimary: "Claim Founding Share — From $539/yr",
       ctaGift: "Buy Holiday Gift Card 🎄",
       counterTitle: "Live Pasture Pedometer Feed",
@@ -42,7 +42,7 @@ export const copy = {
         },
         {
           title: "4. Three Flexible Ways to Enjoy",
-          desc: "48-hr CA cold-chain delivery, local pickup (+12 free pasture eggs), or chef dine-in cooking.",
+          desc: "48-hr CA cold-chain delivery, local pickup (+12 free pasture eggs), or dine-in cooking at our own restaurant.",
         },
       ],
     },
@@ -82,9 +82,9 @@ export const copy = {
         },
         {
           badge: "Zero Kitchen Hassle",
-          title: "Restaurant Dine-In Chef Cooking",
-          desc: "Book a table at our partner restaurants (including Lamb Villa 羊村全羊馆). Our chefs prepare your bird fresh—pay only a transparent cooking fee.",
-          perk: "Pay Only $18–$28 Cooking Fee",
+          title: "Dine In at Our Own Restaurant",
+          desc: "Skip the home butchering and stewing. Reserve a table at Bawang Bieji Eco Farm, our project's own restaurant — our chefs prepare your bird fresh as white-cut chicken or slow-simmered broth. Dining space and amenities are free; you only pay the cooking fee.",
+          perk: "Only $18–$28 Cooking Fee · Free Dining Space",
         },
       ],
     },
@@ -154,7 +154,7 @@ export const copy = {
       badge: "一期创始认领计划 • 加州限量招募 30 名试点会员",
       title: "走满一百万步，才上餐桌",
       subtitle:
-        "物联网（IoT）计步验证走地鸡年度认领计划，鸡在洛杉矶地区自家农场散养。全年 12 只鸡（固定标配：6 只鲜嫩吃肉型 + 6 只老火炖汤型），支持全加州 48 小时冷链直送、上门自提免费送 12 颗土鸡蛋，更可预约合作餐厅大厨现做堂食（仅收加工费）！",
+        "物联网（IoT）计步验证走地鸡年度认领计划，鸡在洛杉矶地区自家农场散养。全年 12 只鸡（固定标配：6 只鲜嫩吃肉型 + 6 只老火炖汤型），支持全加州 48 小时冷链直送、上门自提免费送 12 颗土鸡蛋，更可以预约到旗下餐厅霸王别鸡生态园代加工堂食（仅收加工费，用餐环境免费）！",
       ctaPrimary: "抢订一期创始席位 — $539/年起",
       ctaGift: "购买圣诞礼品卡 🎄",
       counterTitle: "牧场脚环实时步数监控",
@@ -180,7 +180,7 @@ export const copy = {
         },
         {
           title: "4. 三种灵活方式自由享用",
-          desc: "加州 48h 冷链直达、自提送 12 颗土鸡蛋，或到合作餐厅由大厨现做堂食。",
+          desc: "加州 48h 冷链直达、自提送 12 颗土鸡蛋，或到旗下餐厅霸王别鸡生态园由大厨现做堂食。",
         },
       ],
     },
@@ -219,10 +219,10 @@ export const copy = {
           perk: "每次自提免费送 12 颗散养土鸡蛋",
         },
         {
-          badge: "免下厨大厨现做",
-          title: "合作餐厅代加工堂食（仅收加工费）",
-          desc: "不想在家杀切炖煮？一键预约合作餐厅（含羊村全羊馆等），主厨现做白切鸡或花胶鸡汤，到店仅付透明加工费。",
-          perk: "仅收 $18–$28/只 代加工费",
+          badge: "免下厨 · 旗下餐厅现做",
+          title: "旗下餐厅代加工堂食（仅收加工费）",
+          desc: "不想在家杀切炖煮？预约到本项目旗下餐厅——霸王别鸡生态园，主厨现做白切鸡或老火鸡汤，免费享受用餐环境及附属设施，到店仅付加工费。",
+          perk: "仅收 $18–$28/只加工费 · 用餐环境免费",
         },
       ],
     },

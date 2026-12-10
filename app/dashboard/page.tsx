@@ -19,7 +19,7 @@ export default function MemberDashboardPage() {
   const [lang, setLang] = useLang();
   const [copied, setCopied] = useState(false);
   const [nextMode, setNextMode] = useState<"cold_chain_48h" | "farm_pickup" | "restaurant_dine_in">("restaurant_dine_in");
-  const [restaurant, setRestaurant] = useState("羊村全羊馆 (Lamb Villa - SoCal)");
+  const [restaurant, setRestaurant] = useState("霸王别鸡生态园 (Bawang Bieji Eco Farm - Rowland Heights)");
   const [dishStyle, setDishStyle] = useState("金牌白切鸡 (White-Cut Heritage Chicken)");
   const [savedBanner, setSavedBanner] = useState(false);
 
@@ -124,7 +124,7 @@ export default function MemberDashboardPage() {
           </h2>
           <p className="mt-1 text-xs text-forest/70">
             {lang === "zh"
-              ? "您可随时切换冷链直送、自提领 12 颗土鸡蛋，或预约到合作餐厅现做堂食（仅收加工费）。"
+              ? "您可随时切换冷链直送、自提领 12 颗土鸡蛋，或预约到旗下餐厅霸王别鸡生态园现做堂食（仅收加工费，用餐环境免费）。"
               : "Switch between 48h cold-chain delivery, pickup (+12 free eggs), or chef dine-in cooking."}
           </p>
 
@@ -170,10 +170,10 @@ export default function MemberDashboardPage() {
             >
               <UtensilsCrossed className="h-5 w-5 text-forest" />
               <div className="mt-2 text-sm font-bold">
-                {lang === "zh" ? "合作餐厅现做堂食（仅收加工费）" : "Restaurant Dine-In Chef Cooking"}
+                {lang === "zh" ? "旗下餐厅现做堂食（仅收加工费）" : "Dine-In at Our Own Restaurant"}
               </div>
               <div className="mt-1 text-xs text-forest/65">
-                {lang === "zh" ? "羊村全羊馆等主厨现烹，仅收 $18–$28 加工费" : "Pay only $18–$28 cooking fee at partner kitchen"}
+                {lang === "zh" ? "霸王别鸡生态园主厨现烹，仅收 $18–$28 加工费，用餐环境免费" : "Chefs at Bawang Bieji Eco Farm cook it fresh — only $18–$28 cooking fee, free dining space"}
               </div>
             </button>
           </div>
@@ -182,16 +182,14 @@ export default function MemberDashboardPage() {
             <div className="mt-4 grid grid-cols-1 gap-3 rounded-xl bg-cream p-4 sm:grid-cols-2">
               <div>
                 <label className="block text-xs font-semibold text-forest">
-                  {lang === "zh" ? "选择合作餐厅" : "Select Partner Restaurant"}
+                  {lang === "zh" ? "选择餐厅" : "Select Restaurant"}
                 </label>
                 <select
                   value={restaurant}
                   onChange={(e) => setRestaurant(e.target.value)}
                   className="mt-1 w-full rounded-lg border border-forest/20 bg-white px-3 py-2 text-sm"
                 >
-                  <option>羊村全羊馆 (Lamb Villa - SoCal)</option>
-                  <option>Rowland Heights 合作粤菜私房后厨</option>
-                  <option>Irvine 合作养生炖品馆</option>
+                  <option>霸王别鸡生态园 (Bawang Bieji Eco Farm - Rowland Heights)</option>
                 </select>
               </div>
               <div>

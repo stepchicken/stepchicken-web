@@ -394,7 +394,7 @@ export default function HomePage() {
               ? [
                   "试点会员费预付全年 12 只鸡（6 只吃肉型 + 6 只炖汤型），每月交付 1 只；每只鸡走满 1,000,000 步后才出栏。",
                   "首批鸡预计 2027 年春季开始交付；确切起始月份在鸡苗入场后邮件通知——鸡的生长进度决定时间，我们不会为了赶日期提前出栏。",
-                  "农场自提免费；加州冷链配送另收费（按次计，结账或交付前告知金额）；合作餐厅堂食仅收加工费。",
+                  "农场自提免费；加州冷链配送另收费（按次计，结账或交付前告知金额）；旗下餐厅霸王别鸡生态园堂食仅收加工费，用餐环境及附属设施免费。",
                   "首只鸡出栏前可随时取消并全额退款；交付开始后，未交付的鸡按 $49.92/只比例退款。",
                   "如果试点无法按计划进行，未交付部分全额退款。鸡只在加州持牌设施加工。",
                   "有任何问题，联系 tuostepchicken@gmail.com。",
@@ -402,7 +402,7 @@ export default function HomePage() {
               : [
                   "Pilot membership prepays 12 chickens (6 meat birds + 6 soup birds), delivered one per month. Every bird is harvested only after walking 1,000,000 steps.",
                   "First deliveries are expected in spring 2027. We email your start month once chicks are placed — the birds set the schedule, and we never harvest early to hit a date.",
-                  "Farm pickup is free. California cold-chain delivery is charged separately per shipment (amount confirmed before delivery). Partner-restaurant dine-in charges only the cooking fee.",
+                  "Farm pickup is free. California cold-chain delivery is charged separately per shipment (amount confirmed before delivery). Dine-in at our own restaurant, Bawang Bieji Eco Farm, charges only the cooking fee; dining space and amenities are free.",
                   "Cancel anytime before your first bird is harvested for a full refund. After deliveries begin, undelivered birds are refunded pro-rata at $49.92 per bird.",
                   "If the pilot cannot proceed as planned, all undelivered birds are refunded in full. Chickens are processed at a California-licensed facility.",
                   "Questions? Contact tuostepchicken@gmail.com.",
@@ -430,7 +430,7 @@ export default function HomePage() {
               </h2>
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-cream/80 sm:text-base">
                 {lang === "zh"
-                  ? "3只体验卡 $169 起，附赠一枚真实退役纪念计步脚环标本与烫金礼盒。收礼人扫码自填加州地址，节后按月享受 48h 冷链直达、自提送 12 颗土鸡蛋或合作餐厅现做堂食！"
+                  ? "3只体验卡 $169 起，附赠一枚真实退役纪念计步脚环标本与烫金礼盒。收礼人扫码自填加州地址，节后按月享受 48h 冷链直达、自提送 12 颗土鸡蛋或到旗下餐厅霸王别鸡生态园现做堂食！"
                   : "Starting at $169 for 3 step-verified birds. Includes a gold-foiled gift box with a sample pedometer leg-band. Recipients enter their CA address and enjoy monthly deliveries starting spring 2027 — we email the start month once the first birds are placed."}
               </p>
             </div>

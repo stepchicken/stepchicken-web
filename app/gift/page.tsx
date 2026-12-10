@@ -93,7 +93,7 @@ export default function GiftCardPage() {
           </h1>
           <p className="mx-auto mt-3 max-w-2xl text-sm text-forest/75 sm:text-base">
             {lang === "zh"
-              ? "避开年底冷链爆仓。现在下单锁定礼品卡，收礼人圣诞节扫码激活后，2027 年春季起按月享受（确切月份邮件通知）加州 48h 冷链直送、自提送 12 颗土鸡蛋或合作餐厅现做堂食。"
+              ? "避开年底冷链爆仓。现在下单锁定礼品卡，收礼人圣诞节扫码激活后，2027 年春季起按月享受（确切月份邮件通知）加州 48h 冷链直送、自提送 12 颗土鸡蛋或到旗下餐厅霸王别鸡生态园现做堂食。"
               : "Avoid holiday shipping delays. Gift a luxury box with a sample smart leg-band today; your recipient activates online for monthly CA deliveries starting spring 2027."}
           </p>
         </div>

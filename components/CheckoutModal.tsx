@@ -206,10 +206,10 @@ export default function CheckoutModal({
                   <UtensilsCrossed className="h-4 w-4 text-forest" />
                   <div>
                     <div className="text-xs font-bold text-forest">
-                      {lang === "zh" ? "合作餐厅代加工堂食（仅收加工费）" : "Restaurant Chef Dine-In Cooking"}
+                      {lang === "zh" ? "旗下餐厅代加工堂食（仅收加工费）" : "Dine-In at Our Own Restaurant"}
                     </div>
                     <div className="text-[11px] text-forest/65">
-                      {lang === "zh" ? "羊村全羊馆等合作后厨现做，仅收 $18–$28 加工费" : "Cooked fresh at partner restaurants ($18–$28 fee)"}
+                      {lang === "zh" ? "霸王别鸡生态园主厨现做，仅收 $18–$28 加工费，用餐环境免费" : "Cooked fresh at Bawang Bieji Eco Farm ($18–$28 fee, free dining space)"}
                     </div>
                   </div>
                 </div>

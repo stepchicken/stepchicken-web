@@ -132,6 +132,50 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Holiday Gift Card Banner */}
+      <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
+        <div className="rounded-3xl bg-forest p-8 text-cream sm:p-12">
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-8">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-gold/20 px-3 py-1 text-xs font-bold text-gold-light">
+                <Gift className="h-3.5 w-3.5" />
+                {lang === "zh" ? "2026 圣诞限定礼品卡" : "2026 Holiday Gift Edition"}
+              </span>
+              <h2 className="mt-3 font-serif text-3xl font-bold sm:text-4xl text-balance">
+                {lang === "zh"
+                  ? "送一份会跑一整年的健康好礼：圣诞精装礼品卡"
+                  : "Give a Gift That Keeps Running All Year Long"}
+              </h2>
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-cream/80 sm:text-base">
+                {lang === "zh"
+                  ? "3只体验卡 $169 起，附赠一枚真实退役纪念计步脚环标本与烫金礼盒。收礼人扫码自填加州地址，节后按月享受 48h 冷链直达、自提送 12 颗土鸡蛋或到旗下餐厅霸王别鸡生态园现做堂食！"
+                  : "Starting at $169 for 3 step-verified birds. Includes a gold-foiled gift box with a sample pedometer leg-band. Recipients enter their CA address and enjoy monthly deliveries starting spring 2027 — we email the start month once the first birds are placed."}
+              </p>
+            </div>
+            <div className="flex flex-col gap-3 lg:col-span-4 lg:items-end">
+              <img
+                src="/images/gift-box.webp"
+                alt={lang === "zh" ? "圣诞礼盒：纪念计步脚环与烫金兑换卡" : "Holiday gift box with sample pedometer leg-band and gold redemption card"}
+                className="mb-2 w-full max-w-sm rounded-2xl object-cover shadow-lg"
+              />
+              <Link
+                href="/gift"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gold px-6 py-3.5 text-sm font-bold text-forest-dark shadow-lg hover:bg-gold-light transition sm:w-auto"
+              >
+                {lang === "zh" ? "选购圣诞礼品卡 ($169 起)" : "Shop Holiday Gift Cards ($169+)"}
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link
+                href="/redeem"
+                className="text-xs text-cream/75 underline hover:text-white"
+              >
+                {lang === "zh" ? "已收到礼品卡？点击这里激活兑换 →" : "Received a gift card? Redeem here →"}
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* How It Works */}
       <section id="how-it-works" className="scroll-mt-24 border-y border-forest/10 bg-white py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -414,49 +458,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Holiday Gift Card Banner */}
-      <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
-        <div className="rounded-3xl bg-forest p-8 text-cream sm:p-12">
-          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-8">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-gold/20 px-3 py-1 text-xs font-bold text-gold-light">
-                <Gift className="h-3.5 w-3.5" />
-                {lang === "zh" ? "2026 圣诞限定礼品卡" : "2026 Holiday Gift Edition"}
-              </span>
-              <h2 className="mt-3 font-serif text-3xl font-bold sm:text-4xl text-balance">
-                {lang === "zh"
-                  ? "送一份会跑一整年的健康好礼：圣诞精装礼品卡"
-                  : "Give a Gift That Keeps Running All Year Long"}
-              </h2>
-              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-cream/80 sm:text-base">
-                {lang === "zh"
-                  ? "3只体验卡 $169 起，附赠一枚真实退役纪念计步脚环标本与烫金礼盒。收礼人扫码自填加州地址，节后按月享受 48h 冷链直达、自提送 12 颗土鸡蛋或到旗下餐厅霸王别鸡生态园现做堂食！"
-                  : "Starting at $169 for 3 step-verified birds. Includes a gold-foiled gift box with a sample pedometer leg-band. Recipients enter their CA address and enjoy monthly deliveries starting spring 2027 — we email the start month once the first birds are placed."}
-              </p>
-            </div>
-            <div className="flex flex-col gap-3 lg:col-span-4 lg:items-end">
-              <img
-                src="/images/gift-box.webp"
-                alt={lang === "zh" ? "圣诞礼盒：纪念计步脚环与烫金兑换卡" : "Holiday gift box with sample pedometer leg-band and gold redemption card"}
-                className="mb-2 w-full max-w-sm rounded-2xl object-cover shadow-lg"
-              />
-              <Link
-                href="/gift"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gold px-6 py-3.5 text-sm font-bold text-forest-dark shadow-lg hover:bg-gold-light transition sm:w-auto"
-              >
-                {lang === "zh" ? "选购圣诞礼品卡 ($169 起)" : "Shop Holiday Gift Cards ($169+)"}
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link
-                href="/redeem"
-                className="text-xs text-cream/75 underline hover:text-white"
-              >
-                {lang === "zh" ? "已收到礼品卡？点击这里激活兑换 →" : "Received a gift card? Redeem here →"}
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
 
       {selectedTier && (
         <CheckoutModal

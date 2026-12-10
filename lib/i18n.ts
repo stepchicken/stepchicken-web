@@ -53,7 +53,7 @@ export const copy = {
         badge: "6 Birds / Year • Category A: Meat",
         name: "Freedom Ranger / Red Ranger",
         cycle: "≈18 Weeks • 1,000,000+ Steps",
-        desc: "Bred for active outdoor foraging. Firm, juicy muscle texture with rich natural poultry flavor—ideal for Cantonese poached chicken (白切鸡), roasting, and stir-fry.",
+        desc: "Bred for active outdoor foraging. Firm, juicy muscle texture with rich natural poultry flavor—ideal for Cantonese poached chicken (白切鸡), scallion-oil chicken, roasting, stir-fry, and Northeastern iron-pot chicken stewed with mushrooms.",
         tags: ["Juicy & Tender", "Roasting & White-Cut", "Organic Feed + Fresh Greens"],
       },
       soup: {
@@ -191,8 +191,8 @@ export const copy = {
         badge: "全年 6 只 • A 类吃肉型",
         name: "自由游侠 / 红游侠 (Freedom Ranger)",
         cycle: "约 18 周慢养 • 累计 1,000,000+ 步",
-        desc: "户外觅食与奔跑能力极强，腿肌紧实、肉质鲜嫩弹牙且鸡味浓郁，专为广式白切鸡、葱油鸡、烤制与生炒设计。",
-        tags: ["肉质鲜嫩弹牙", "白切 / 烤鸡 / 爆炒", "有机饲料 + 新鲜菜叶"],
+        desc: "户外觅食与奔跑能力极强，腿肌紧实、肉质鲜嫩弹牙且鸡味浓郁，专为广式白切鸡、葱油鸡、烤鸡、生炒，以及东北铁锅小鸡炖蘑菇而选。",
+        tags: ["肉质鲜嫩弹牙", "白切 / 烤鸡 / 爆炒 / 铁锅炖", "有机饲料 + 新鲜菜叶"],
       },
       soup: {
         badge: "全年 6 只 • B 类炖汤型",

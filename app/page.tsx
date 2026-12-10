@@ -227,8 +227,8 @@ export default function HomePage() {
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-forest/80 sm:text-base">
               {lang === "zh"
-                ? "每只鸡 3 周龄起佩戴轻量防水计步脚环，在草地上自由觅食、奔跑。我们的试点目标是日均约 10,000 步、累计走满 1,000,000 步才出栏——京东跑步鸡的经典标准正是约 160 天、100 万步。步数进度你在会员看板里实时看得到，出栏时随箱附带可扫码回放的步数证书。"
-                : "From three weeks old, every bird wears a lightweight waterproof pedometer band and roams the pasture freely. Our pilot target is about 10,000 steps a day until the bird reaches 1,000,000 steps — the same standard behind JD's Running Chicken model (about 160 days, one million steps). You watch the count climb in your dashboard, and every harvested bird ships with a scannable step certificate."}
+                ? "每只鸡 3 周龄起佩戴轻量防水计步脚环，在草地上自由觅食、奔跑。我们给每只鸡定的出栏标准是日均约 10,000 步、累计走满 1,000,000 步，整个散养周期约 150–160 天。步数进度你在会员看板里实时看得到，出栏时随箱附带可扫码回放的步数证书。"
+                : "From three weeks old, every bird wears a lightweight waterproof pedometer band and roams the pasture freely. Our harvest standard is about 10,000 steps a day until the bird reaches 1,000,000 steps — a pasture cycle of roughly 150–160 days. You watch the count climb in your dashboard, and every harvested bird ships with a scannable step certificate."}
             </p>
             <div className="mt-6 grid grid-cols-3 gap-4 text-center">
               <div className="rounded-2xl border border-forest/10 bg-white p-4">

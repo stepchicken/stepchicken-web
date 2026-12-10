@@ -27,11 +27,15 @@ export default function CheckoutModal({
   const [zip, setZip] = useState("");
   const [address, setAddress] = useState("");
   const [city, setCity] = useState("");
-  const [fulfillment, setFulfillment] = useState<"cold_chain_48h" | "farm_pickup" | "restaurant_dine_in">("cold_chain_48h");
+  const [fulfillment, setFulfillment] = useState<"cold_chain_48h" | "farm_pickup" | "restaurant_dine_in">("farm_pickup");
   const [frequency, setFrequency] = useState<"monthly_single" | "bimonthly_dual">("monthly_single");
   const [referralCode, setReferralCode] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+
+  const COLD_CHAIN_FEE_PER_BIRD = 18;
+  const coldChainFee = fulfillment === "cold_chain_48h" ? COLD_CHAIN_FEE_PER_BIRD * 12 : 0;
+  const totalPrice = price - (referralCode.trim() ? 40 : 0) + coldChainFee;
 
   if (!isOpen) return null;
 
@@ -163,7 +167,7 @@ export default function CheckoutModal({
                       {lang === "zh" ? "加州 48 小时冷链直送到家" : "48-Hour CA Cold-Chain Delivery"}
                     </div>
                     <div className="text-[11px] text-forest/65">
-                      {lang === "zh" ? "双重蓄冷冰袋保温箱直达 · 配送另收费" : "Insulated box + double gel packs · delivery fee applies"}
+                      {lang === "zh" ? "双重蓄冷冰袋保温箱直达 · +$18/只（全年 $216，结账时一并收取）" : "Insulated box + double gel packs · +$18/bird ($216/yr, added at checkout)"}
                     </div>
                   </div>
                 </div>
@@ -303,6 +307,14 @@ export default function CheckoutModal({
             </div>
           </div>
 
+          {coldChainFee > 0 && (
+            <p className="text-[11px] text-forest/70">
+              {lang === "zh"
+                ? `会员费 $${price}${referralCode.trim() ? " − 推荐码 $40" : ""} + 冷链配送 $216（12 只 × $18）= $${totalPrice}`
+                : `Membership $${price}${referralCode.trim() ? " − referral $40" : ""} + cold-chain delivery $216 (12 × $18) = $${totalPrice}`}
+            </p>
+          )}
+
           <button
             type="submit"
             disabled={loading}
@@ -313,8 +325,8 @@ export default function CheckoutModal({
                 ? "正在跳转 Stripe 安全支付..."
                 : "Redirecting to Stripe..."
               : lang === "zh"
-              ? `前往安全支付 ($${referralCode.trim() ? price - 40 : price})`
-              : `Proceed to Stripe Checkout ($${referralCode.trim() ? price - 40 : price})`}
+              ? `前往安全支付 ($${totalPrice})`
+              : `Proceed to Stripe Checkout ($${totalPrice})`}
           </button>
         </form>
       </div>

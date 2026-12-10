@@ -88,7 +88,6 @@ export async function POST(req: NextRequest) {
 
     const discount = body.referralCode ? 40 : 0;
     const finalPrice = Math.max(0, Number(body.price) - discount);
-    const coldChainFee = body.fulfillment === "cold_chain_48h" ? 18 * 12 : 0;
 
     if (!process.env.STRIPE_SECRET_KEY) {
       return NextResponse.json({
@@ -99,6 +98,10 @@ export async function POST(req: NextRequest) {
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
       customer_email: body.email,
+      customer_creation: "always",
+      ...(body.saveCard
+        ? { payment_intent_data: { setup_future_usage: "off_session" as const } }
+        : {}),
       line_items: [
         {
           price_data: {
@@ -111,21 +114,6 @@ export async function POST(req: NextRequest) {
           },
           quantity: 1,
         },
-        ...(coldChainFee > 0
-          ? [
-              {
-                price_data: {
-                  currency: "usd",
-                  product_data: {
-                    name: "48-Hour CA Cold-Chain Delivery",
-                    description: "12 deliveries × $18 (insulated box + double gel packs)",
-                  },
-                  unit_amount: coldChainFee * 100,
-                },
-                quantity: 1,
-              },
-            ]
-          : []),
       ],
       metadata: {
         order_type: "membership",
@@ -135,6 +123,8 @@ export async function POST(req: NextRequest) {
         address: body.address,
         city: body.city,
         fulfillment: body.fulfillment,
+        tier_name: body.tierName,
+        save_card: body.saveCard ? "1" : "0",
         frequency: body.frequency,
       },
       success_url: `${siteUrl}/dashboard?session_id={CHECKOUT_SESSION_ID}`,

@@ -438,7 +438,7 @@ export default function HomePage() {
               ? [
                   "试点会员费预付全年 12 只鸡（6 只吃肉型 + 6 只炖汤型），每月交付 1 只；每只鸡走满 1,000,000 步后才出栏。",
                   "首批鸡预计 2027 年春季开始交付；确切起始月份在鸡苗入场后邮件通知——鸡的生长进度决定时间，我们不会为了赶日期提前出栏。",
-                  "农场自提免费；加州冷链配送 $18/只（全年 $216，结账时一并收取）；旗下餐厅霸王别鸡生态园堂食仅收加工费，用餐环境及附属设施免费。",
+                  "农场自提免费；加州冷链配送 $18/次（每月预约配送时从保存的银行卡扣除，未保存银行卡的会员可选自提或堂食）；旗下餐厅霸王别鸡生态园堂食仅收加工费，用餐环境及附属设施免费。",
                   "首只鸡出栏前可随时取消并全额退款；交付开始后，未交付的鸡按 $49.92/只比例退款。",
                   "如果试点无法按计划进行，未交付部分全额退款。鸡只在加州持牌设施加工。",
                   "有任何问题，联系 tuostepchicken@gmail.com。",
@@ -446,7 +446,7 @@ export default function HomePage() {
               : [
                   "Pilot membership prepays 12 chickens (6 meat birds + 6 soup birds), delivered one per month. Every bird is harvested only after walking 1,000,000 steps.",
                   "First deliveries are expected in spring 2027. We email your start month once chicks are placed — the birds set the schedule, and we never harvest early to hit a date.",
-                  "Farm pickup is free. California cold-chain delivery is $18/bird ($216/yr, added at checkout). Dine-in at our own restaurant, Bawang Bieji Eco Farm, charges only the cooking fee; dining space and amenities are free.",
+                  "Farm pickup is free. California cold-chain delivery is $18 per delivery, charged to your saved card when you reserve delivery each month. Dine-in at our own restaurant, Bawang Bieji Eco Farm, charges only the cooking fee; dining space and amenities are free.",
                   "Cancel anytime before your first bird is harvested for a full refund. After deliveries begin, undelivered birds are refunded pro-rata at $49.92 per bird.",
                   "If the pilot cannot proceed as planned, all undelivered birds are refunded in full. Chickens are processed at a California-licensed facility.",
                   "Questions? Contact tuostepchicken@gmail.com.",

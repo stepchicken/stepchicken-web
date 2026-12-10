@@ -33,9 +33,8 @@ export default function CheckoutModal({
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const COLD_CHAIN_FEE_PER_BIRD = 18;
-  const coldChainFee = fulfillment === "cold_chain_48h" ? COLD_CHAIN_FEE_PER_BIRD * 12 : 0;
-  const totalPrice = price - (referralCode.trim() ? 40 : 0) + coldChainFee;
+  const [saveCard, setSaveCard] = useState(false);
+  const totalPrice = price - (referralCode.trim() ? 40 : 0);
 
   if (!isOpen) return null;
 
@@ -70,6 +69,7 @@ export default function CheckoutModal({
           fulfillment,
           frequency,
           referralCode: referralCode.trim() || undefined,
+          saveCard,
         }),
       });
       const data = await res.json();
@@ -167,7 +167,7 @@ export default function CheckoutModal({
                       {lang === "zh" ? "加州 48 小时冷链直送到家" : "48-Hour CA Cold-Chain Delivery"}
                     </div>
                     <div className="text-[11px] text-forest/65">
-                      {lang === "zh" ? "双重蓄冷冰袋保温箱直达 · +$18/只（全年 $216，结账时一并收取）" : "Insulated box + double gel packs · +$18/bird ($216/yr, added at checkout)"}
+                      {lang === "zh" ? "双重蓄冷冰袋保温箱直达 · $18/次，每月预约配送时收取" : "Insulated box + double gel packs · $18 per delivery, charged when you reserve"}
                     </div>
                   </div>
                 </div>
@@ -307,13 +307,19 @@ export default function CheckoutModal({
             </div>
           </div>
 
-          {coldChainFee > 0 && (
-            <p className="text-[11px] text-forest/70">
+          <label className="flex items-start gap-2 rounded-xl border border-forest/15 bg-white p-3 text-[11px] text-forest/80">
+            <input type="checkbox" checked={saveCard} onChange={(e) => setSaveCard(e.target.checked)} className="mt-0.5" />
+            <span>
               {lang === "zh"
-                ? `会员费 $${price}${referralCode.trim() ? " − 推荐码 $40" : ""} + 冷链配送 $216（12 只 × $18）= $${totalPrice}`
-                : `Membership $${price}${referralCode.trim() ? " − referral $40" : ""} + cold-chain delivery $216 (12 × $18) = $${totalPrice}`}
-            </p>
-          )}
+                ? "保存我的银行卡，用于今后每月预约冷链配送时自动扣除 $18/次配送费。我可以随时在会员页取消此授权；每次扣款都会收到邮件收据。"
+                : "Save my card for future cold-chain delivery fees ($18 per delivery, charged only when I reserve delivery). I can revoke this anytime on my dashboard; every charge gets an email receipt."}
+            </span>
+          </label>
+          <p className="text-[11px] text-forest/70">
+            {lang === "zh"
+              ? "提货方式每月在会员看板预约时再选（自提免费送蛋 / 餐厅堂食 / 冷链 $18），现在只需定一个初始偏好。"
+              : "You'll choose pickup, dine-in, or cold-chain each month on your dashboard — this is just an initial preference."}
+          </p>
 
           <button
             type="submit"

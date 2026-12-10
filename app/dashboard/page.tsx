@@ -12,6 +12,7 @@ import {
   Share2,
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
+import ReservationPanel from "@/components/ReservationPanel";
 import { Lang } from "@/lib/i18n";
 import { useLang } from "@/lib/useLang";
 
@@ -41,6 +42,8 @@ export default function MemberDashboardPage() {
             ? "预览模式：以下为示例数据，展示会员看板的样子。试点上线后，会员登录即可看到自己鸡的真实步数。"
             : "Preview mode: this is sample data showing how the member dashboard works. When the pilot launches, members sign in to see their own birds' real step counts."}
         </div>
+        <ReservationPanel lang={lang} />
+
         {/* Header */}
         <div className="flex flex-col justify-between gap-4 rounded-2xl border border-forest/15 bg-white p-6 sm:flex-row sm:items-center">
           <div>

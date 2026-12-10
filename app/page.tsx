@@ -54,7 +54,17 @@ export default function HomePage() {
             </div>
 
             <h1 className="mt-5 font-serif text-4xl font-bold leading-tight tracking-tight text-forest sm:text-5xl lg:text-6xl">
-              {t.hero.title}
+              {t.hero.title.split("，").map((part, i, arr) => (
+                <span key={i}>
+                  {part}
+                  {i < arr.length - 1 && (
+                    <>
+                      ，
+                      <br className="sm:hidden" />
+                    </>
+                  )}
+                </span>
+              ))}
             </h1>
 
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-forest/80 sm:text-lg">
@@ -126,7 +136,7 @@ export default function HomePage() {
       <section id="how-it-works" className="scroll-mt-24 border-y border-forest/10 bg-white py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="font-serif text-3xl font-bold text-forest sm:text-4xl">
+            <h2 className="font-serif text-3xl font-bold text-forest sm:text-4xl text-balance">
               {t.howItWorks.title}
             </h2>
             <p className="mt-3 text-sm text-forest/75 sm:text-base">{t.howItWorks.subtitle}</p>
@@ -168,7 +178,7 @@ export default function HomePage() {
             />
           </div>
           <div>
-            <h2 className="font-serif text-3xl font-bold text-forest sm:text-4xl">
+            <h2 className="font-serif text-3xl font-bold text-forest sm:text-4xl text-balance">
               {lang === "zh" ? "每一步，都被记录" : "Every Step, Recorded"}
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-forest/80 sm:text-base">
@@ -197,7 +207,7 @@ export default function HomePage() {
       {/* Dual Breeds: 6 Meat + 6 Soup */}
       <section id="breeds" className="scroll-mt-24 mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
-          <h2 className="font-serif text-3xl font-bold text-forest sm:text-4xl">
+          <h2 className="font-serif text-3xl font-bold text-forest sm:text-4xl text-balance">
             {t.breeds.title}
           </h2>
           <p className="mt-3 text-sm text-forest/75 sm:text-base">{t.breeds.subtitle}</p>
@@ -268,7 +278,7 @@ export default function HomePage() {
       <section className="border-y border-forest/10 bg-white py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="font-serif text-3xl font-bold text-forest sm:text-4xl">
+            <h2 className="font-serif text-3xl font-bold text-forest sm:text-4xl text-balance">
               {t.fulfillment.title}
             </h2>
             <p className="mt-3 text-sm text-forest/75 sm:text-base">{t.fulfillment.subtitle}</p>
@@ -305,7 +315,7 @@ export default function HomePage() {
       {/* Pricing: Phase 1 Founding Pilot (30 spots) */}
       <section id="pricing" className="scroll-mt-24 mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
-          <h2 className="font-serif text-3xl font-bold text-forest sm:text-4xl">
+          <h2 className="font-serif text-3xl font-bold text-forest sm:text-4xl text-balance">
             {t.pricing.title}
           </h2>
           <p className="mt-3 text-sm text-forest/75 sm:text-base">{t.pricing.subtitle}</p>
@@ -413,7 +423,7 @@ export default function HomePage() {
                 <Gift className="h-3.5 w-3.5" />
                 {lang === "zh" ? "2026 圣诞限定礼品卡" : "2026 Holiday Gift Edition"}
               </span>
-              <h2 className="mt-3 font-serif text-3xl font-bold sm:text-4xl">
+              <h2 className="mt-3 font-serif text-3xl font-bold sm:text-4xl text-balance">
                 {lang === "zh"
                   ? "送一份会跑一整年的健康好礼：圣诞精装礼品卡"
                   : "Give a Gift That Keeps Running All Year Long"}

@@ -112,7 +112,7 @@ export default function GiftCardPage() {
               <div className="text-xs font-bold uppercase tracking-wider text-gold-dark">
                 {lang === "zh" ? "拆盒仪式感 • 附赠真实脚环标本" : "UNBOXING EXPERIENCE • SAMPLE PEDOMETER INCLUDED"}
               </div>
-              <h2 className="mt-2 font-serif text-2xl font-bold text-forest">
+              <h2 className="mt-2 font-serif text-2xl font-bold text-forest text-balance">
                 {lang === "zh"
                   ? "墨绿烫金磁吸礼盒 + 退役纪念计步脚环"
                   : "Gold-Foiled Magnetic Box + Sample Pedometer Leg-Band"}
@@ -172,7 +172,7 @@ export default function GiftCardPage() {
           className="mt-10 rounded-2xl border border-forest/15 bg-white p-6 shadow-sm sm:p-8 space-y-6"
         >
           <div>
-            <h2 className="font-serif text-xl font-bold text-forest">
+            <h2 className="font-serif text-xl font-bold text-forest text-balance">
               {lang === "zh" ? "1. 选择礼品卡交付形式" : "1. Choose Gift Delivery Format"}
             </h2>
             <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -222,7 +222,7 @@ export default function GiftCardPage() {
             </div>
           </div>
 
-          <h2 className="font-serif text-xl font-bold text-forest">
+          <h2 className="font-serif text-xl font-bold text-forest text-balance">
             {lang === "zh" ? "2. 填写送礼与收礼信息" : "2. Your Details & Recipient"}
           </h2>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">

@@ -119,7 +119,7 @@ export default function MemberDashboardPage() {
 
         {/* Next Bird Fulfillment Selector */}
         <div className="rounded-2xl border border-forest/15 bg-white p-6 shadow-sm">
-          <h2 className="font-serif text-xl font-bold text-forest">
+          <h2 className="font-serif text-xl font-bold text-forest text-balance">
             {lang === "zh" ? "本月出栏走地鸡履约方式预约" : "Configure Your Upcoming Bird Fulfillment"}
           </h2>
           <p className="mt-1 text-xs text-forest/70">

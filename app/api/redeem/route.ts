@@ -72,6 +72,15 @@ export async function POST(req: NextRequest) {
       if (error || !card) {
         return NextResponse.json({ error: "Gift card code not found." }, { status: 404 });
       }
+      if (card.status === "PENDING") {
+        return NextResponse.json(
+          {
+            error:
+              "This gift card is not activated yet — payment is still pending. The code becomes usable once payment completes and the buyer receives it by email.",
+          },
+          { status: 400 }
+        );
+      }
       if (card.status !== "ISSUED") {
         return NextResponse.json(
           { error: `Gift card has already been ${card.status.toLowerCase()}.` },
@@ -79,7 +88,7 @@ export async function POST(req: NextRequest) {
         );
       }
 
-      const { error: updateError } = await supabase
+      const { data: redeemedRows, error: updateError } = await supabase
         .from("gift_cards")
         .update({
           status: "REDEEMED",
@@ -93,11 +102,20 @@ export async function POST(req: NextRequest) {
           first_chicken_custom_name: body.chickName,
           delivery_start_month: body.startMonth,
         })
-        .eq("id", card.id);
+        .eq("id", card.id)
+        .eq("status", "ISSUED")
+        .select("id");
 
       if (updateError) {
         console.error("[redeem] gift_cards update failed", updateError);
         return NextResponse.json({ error: "Redemption failed. Please try again." }, { status: 500 });
+      }
+      if (!redeemedRows || redeemedRows.length === 0) {
+        // Lost a race with a concurrent redemption of the same code.
+        return NextResponse.json(
+          { error: "Gift card has already been redeemed." },
+          { status: 400 }
+        );
       }
 
       // Create the member account so the recipient can log in to the

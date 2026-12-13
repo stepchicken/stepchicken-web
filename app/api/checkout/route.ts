@@ -28,8 +28,10 @@ export async function POST(req: NextRequest) {
       const code = generateGiftCode();
       const amountCents = Math.round(Number(body.price) * 100);
 
-      // Pre-create ISSUED gift card record (or finalize in webhook)
-      await supabase.from("gift_cards").insert({
+      // Pre-create the gift card as PENDING. It only becomes redeemable
+      // (ISSUED) when the Stripe webhook confirms payment — a code seen
+      // at checkout but never paid for must not be usable.
+      const { error: insertError } = await supabase.from("gift_cards").insert({
         code,
         card_tier: body.cardTier,
         delivery_type: body.deliveryType,
@@ -42,13 +44,34 @@ export async function POST(req: NextRequest) {
         recipient_email: body.recipientEmail || null,
         gift_box_shipping_address: body.boxShippingAddress || null,
         gift_message: body.giftMessage || null,
-        status: "ISSUED",
+        status: "PENDING",
       });
 
+      if (insertError) {
+        console.error("[checkout] gift_cards insert failed", insertError);
+        return NextResponse.json(
+          { error: "Could not create the gift card. Please try again." },
+          { status: 500 }
+        );
+      }
+
       if (!process.env.STRIPE_SECRET_KEY) {
-        return NextResponse.json({
-          url: `${siteUrl}/redeem?demo_gift_code=${code}`,
-        });
+        // Local demo only: activate immediately so the flow can be tested.
+        // Never do this in production — a missing key must not mint free cards.
+        if (process.env.NODE_ENV !== "production") {
+          await supabase
+            .from("gift_cards")
+            .update({ status: "ISSUED" })
+            .eq("code", code)
+            .eq("status", "PENDING");
+          return NextResponse.json({
+            url: `${siteUrl}/redeem?demo_gift_code=${code}`,
+          });
+        }
+        return NextResponse.json(
+          { error: "Payments are not configured. Please contact us." },
+          { status: 500 }
+        );
       }
 
       const session = await stripe.checkout.sessions.create({
@@ -60,7 +83,9 @@ export async function POST(req: NextRequest) {
               currency: "usd",
               product_data: {
                 name: `StepChicken Holiday Gift Card — ${body.tierName}`,
-                description: `Gift Code: ${code} (${body.birdsCount} Step-Verified Pasture Birds)`,
+                // Never put the code here: the buyer gets it by email
+                // only after payment is confirmed by the webhook.
+                description: `${body.birdsCount} Step-Verified Pasture Birds — gift code emailed after payment`,
               },
               unit_amount: amountCents,
             },
@@ -71,7 +96,13 @@ export async function POST(req: NextRequest) {
           order_type: "gift_card",
           gift_code: code,
         },
-        success_url: `${siteUrl}/redeem?purchased=1&code=${code}`,
+        payment_intent_data: {
+          metadata: {
+            order_type: "gift_card",
+            gift_code: code,
+          },
+        },
+        success_url: `${siteUrl}/redeem?purchased=1`,
         cancel_url: `${siteUrl}/gift`,
       });
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Gift, CheckCircle2, AlertCircle } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import { isCaliforniaZip } from "@/lib/ca-zip";
@@ -20,6 +20,15 @@ export default function RedeemPage() {
   const [startMonth, setStartMonth] = useState("2027-04");
   const [statusMsg, setStatusMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [loading, setLoading] = useState(false);
+  const [justPurchased, setJustPurchased] = useState(false);
+
+  useEffect(() => {
+    // Arriving from a completed gift-card checkout: the code is emailed
+    // to the buyer after payment confirmation, never shown in the URL.
+    if (new URLSearchParams(window.location.search).get("purchased") === "1") {
+      setJustPurchased(true);
+    }
+  }, []);
 
   const handleRedeem = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -92,6 +101,17 @@ export default function RedeemPage() {
               ? "输入贺卡背面的专属兑换码（GIFT-XXXX-XXXX），填写加州收货信息并给您的第一只小鸡起名。"
               : "Enter your GIFT-XXXX-XXXX code, set your California delivery preference, and name your first chick."}
           </p>
+
+          {justPurchased && (
+            <div className="mt-5 flex items-start gap-2 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800">
+              <CheckCircle2 className="h-5 w-5 shrink-0 mt-0.5" />
+              <span>
+                {lang === "zh"
+                  ? "付款成功！兑换码已发送到您的购买邮箱（请查收 hello@stepchicken.com 的邮件，找不到看看垃圾邮件箱）。把兑换码送给收礼人，在本页输入即可激活。"
+                  : "Payment complete! Your gift code has been emailed to the purchaser address (from hello@stepchicken.com — check spam if you don't see it). Give the code to your recipient to activate it here."}
+              </span>
+            </div>
+          )}
 
           {statusMsg && (
             <div

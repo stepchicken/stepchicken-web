@@ -98,7 +98,7 @@ CREATE TABLE IF NOT EXISTS gift_cards (
     gift_box_shipping_address TEXT,
     gift_message TEXT,
     scheduled_send_at TIMESTAMP WITH TIME ZONE,
-    status VARCHAR(32) NOT NULL DEFAULT 'ISSUED', -- 'ISSUED' | 'REDEEMED' | 'EXPIRED' | 'VOID'
+    status VARCHAR(32) NOT NULL DEFAULT 'PENDING', -- 'PENDING' (awaiting payment) | 'ISSUED' (paid, redeemable) | 'REDEEMED' | 'EXPIRED' | 'VOID'
     activated_at TIMESTAMP WITH TIME ZONE,
     redeemed_user_id UUID REFERENCES users(id),
     delivery_address_line1 VARCHAR(255),

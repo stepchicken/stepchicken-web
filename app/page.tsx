@@ -15,6 +15,7 @@ import {
 import Navbar from "@/components/Navbar";
 import LiveStepCounter from "@/components/LiveStepCounter";
 import CheckoutModal from "@/components/CheckoutModal";
+import FloatingGiftBanner from "@/components/FloatingGiftBanner";
 import { copy, Lang } from "@/lib/i18n";
 import { useLang } from "@/lib/useLang";
 
@@ -458,6 +459,8 @@ export default function HomePage() {
         </div>
       </section>
 
+
+      <FloatingGiftBanner lang={lang} />
 
       {selectedTier && (
         <CheckoutModal

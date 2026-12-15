@@ -155,7 +155,7 @@ export default function HomePage() {
       {/* Breeds */}
       <section id="breeds" className="scroll-mt-24 mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
-          <h2 className="font-serif text-3xl font-bold text-forest sm:text-4xl">{zh ? "专鸡专用：两种鸡，各有理由" : "Two Breeds, Each Chosen for a Reason"}</h2>
+          <h2 className="font-serif text-3xl font-bold text-forest sm:text-4xl">{zh ? "专鸡专用：精选全美最具特色品种" : "Hand-Picked: America's Most Distinctive Breeds"}</h2>
           <p className="mt-3 text-sm text-forest/75 sm:text-base">
             {zh ? "会员配比 6 只吃肉型 + 6 只炖汤型；American Bresse 为独立高端线，逐步开放。" : "Membership is 6 meat + 6 soup birds. American Bresse is a separate premium line, opening gradually."}
           </p>

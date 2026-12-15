@@ -37,6 +37,9 @@ export default function Navbar({ lang, setLang }: NavbarProps) {
           <a href="/#pricing" className="hover:text-forest transition">
             {t.nav.pricing}
           </a>
+          <Link href="/blog" className="hover:text-forest transition">
+            {lang === "zh" ? "农场日志" : "Journal"}
+          </Link>
           <Link
             href="/gift"
             className="flex items-center gap-1.5 font-semibold text-gold-dark hover:text-gold transition"

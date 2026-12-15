@@ -43,15 +43,15 @@ export default function HomePage() {
       icon: Drumstick,
       title: zh ? "专鸡专用" : "The Right Bird for Every Dish",
       desc: zh
-        ? "吃肉型与炖汤型各 6 只：白切、烤鸡有专鸡，老火鸡汤也有专鸡。"
-        : "6 meat birds + 6 soup birds a year — one bred for white-cut and roasting, one for slow-simmered broth.",
+        ? "精心挑选全美最适合走地养殖的品种：红游侠专为吃肉而选，肉质紧实弹牙，白切、烤鸡、铁锅炖都出彩；罗德岛红专为中式炖汤而选，鸡油金黄、胶原丰富，老火鸡汤醇厚滋补。吃肉型与炖汤型各 6 只，专鸡专用，充分体现中餐的风味与营养需求。"
+        : "Hand-picked from America's best free-range breeds: Freedom Ranger for meat — firm, springy, made for white-cut chicken, roasting and iron-pot stew; Rhode Island Red for Chinese slow-simmered soup — golden fat, rich collagen, deep nourishing broth. 6 meat birds + 6 soup birds a year, the right bird for every dish, honoring Chinese flavor and nutrition.",
     },
     {
       icon: CalendarCheck,
-      title: zh ? "每月一只，三种吃法" : "One Bird a Month, Three Ways",
+      title: zh ? "每月一只，三种提货方式" : "One Bird a Month, Three Ways to Receive It",
       desc: zh
-        ? "农场自提送 12 枚鸡蛋 / 冷链 48 小时送达加州 / $18–28 到霸王别鸡生态园堂食加工，每月自由切换。"
-        : "Farm pickup with 12 free eggs, 48-hour CA cold-chain delivery, or dine-in cooking at our own restaurant for $18–28. Switch monthly.",
+        ? "1、农场自提，加送 12 枚散养鸡蛋\n2、冷链 48 小时送达加州\n3、堂食加工：可到我们自有的霸王别鸡生态园，由专业大厨为您现场烹制，只收 $18–28 加工费，包间与园区设施免费享用\n三种方式每月自由切换，方便随时更改。"
+        : "1. Farm pickup, with 12 free-range eggs\n2. 48-hour cold-chain delivery anywhere in California\n3. Dine-in cooking at our own restaurant, prepared by our chefs for just a $18–28 cooking fee — private rooms and grounds free to enjoy\nSwitch freely every month, change anytime.",
     },
     {
       icon: Sprout,
@@ -137,7 +137,7 @@ export default function HomePage() {
               <div key={item.title} className="rounded-2xl border border-forest/10 bg-cream/60 p-6">
                 <item.icon className="h-7 w-7 text-gold-dark" />
                 <h3 className="mt-3 font-serif text-lg font-bold text-forest">{item.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-forest/75">{item.desc}</p>
+                <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-forest/75">{item.desc}</p>
               </div>
             ))}
           </div>

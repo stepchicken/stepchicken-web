@@ -215,10 +215,10 @@ export default function HomePage() {
           <h2 className="text-center font-serif text-3xl font-bold text-forest sm:text-4xl">{zh ? "怎么运作" : "How It Works"}</h2>
           <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
             {(zh
-              ? [["1 · 认领或送礼", "在线付款，礼品卡即时发到邮箱，收礼人自己填地址激活。"],
+              ? [["1 · 认领或送礼", "在线付款，礼品卡即时发到邮箱，收礼人自己填地址激活。激活后点击进入「我的鸡场」，能实时监控自己的鸡的步数。"],
                  ["2 · 看它长大", "会员后台实时看步数，每月预约自提、冷链或堂食。"],
                  ["3 · 每月上桌", "走满一百万步才出栏，每月一只，附步数证书。"]]
-              : [["1 · Join or Gift", "Pay online; gift cards arrive by email instantly for the recipient to activate."],
+              : [["1 · Join or Gift", "Pay online; gift cards arrive by email instantly for the recipient to activate. After activation, open "My Farm" to monitor your chickens' step counts in real time."],
                  ["2 · Watch It Grow", "Track steps live in your dashboard and reserve pickup, delivery, or dine-in monthly."],
                  ["3 · Monthly Harvest", "Harvested only after 1,000,000 steps — one bird a month with its step certificate."]]
             ).map(([title, desc]) => (
